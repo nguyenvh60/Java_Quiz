@@ -1,6 +1,5 @@
 package org.example.service;
 
-
 import org.example.model.Question;
 import org.example.model.Quiz;
 import org.example.model.QuizResult;
@@ -8,7 +7,7 @@ import org.example.model.QuizResult;
 import java.util.List;
 import java.util.Objects;
 
-public class QuizService {
+public class QuizServicee {
 
     public QuizResult evaluate(
             Quiz quiz,
