@@ -1,62 +1,102 @@
-# Java_Quiz
-Java Quiz — Bài kiểm tra lập trình dành cho người mới bắt đầu
-Một ứng dụng kiểm tra chạy trên giao diện dòng lệnh (console), được xây dựng bằng ngôn ngữ Java nhằm giúp người mới bắt đầu thực hành các kiến ​​thức lập trình cơ bản thông qua các câu hỏi trắc nghiệm.
+# Java Quiz
 
- Tổng quan
-Java Quiz là ứng dụng thân thiện với người mới bắt đầu, được thiết kế để củng cố kiến ​​thức lập trình căn bản thông qua các bài kiểm tra tương tác.Dự án tập trung vào việc thực hành Lập trình hướng đối tượng (OOP), tổ chức mã nguồn Java thành các thành phần dễ bảo trì, đồng thời áp dụng các nguyên tắc kiểm thử phần mềm cơ bản.
+Ứng dụng trắc nghiệm Java chạy trên dòng lệnh (console), dành cho người mới học lập trình.
 
-   1. Các tính năng
+## Tính năng
 
-- Hiển thị các câu hỏi trắc nghiệm.
-- Tiếp nhận và kiểm tra tính hợp lệ của câu trả lời từ người dùng.
-- Tính toán và hiển thị điểm số cuối cùng.
-- Cung cấp phản hồi về kết quả bài kiểm tra.
-- Tổ chức các câu hỏi và logic của bài kiểm tra vào các lớp (class) riêng biệt.
-- Các tính năng cần được cập nhật để khớp với quá trình triển khai thực tế.
+- **Làm bài trắc nghiệm:** đề mẫu gồm 3 câu thuộc các chủ đề Biến và kiểu dữ liệu, Toán tử, OOP.
+- **Kiểm tra dữ liệu nhập:** nếu nhập chữ hoặc số ngoài phạm vi, chương trình yêu cầu nhập lại.
+- **Phản hồi ngay:** báo đúng/sai, hiện đáp án đúng khi trả lời sai và giải thích sau mỗi câu.
+- **Tổng kết:** số câu đúng, số câu sai và tỉ lệ chính xác.
+- **Kiểm tra dữ liệu đề thi:** từ chối câu hỏi hoặc đề thi không hợp lệ.
 
-  2. Công nghệ
-- Ngôn ngữ: Java
-- Các khái niệm: Lập trình hướng đối tượng (OOP), Collections (Tập hợp), Xử lý ngoại lệ (Exception Handling)
-- Kiểm thử: [JUnit / Kiểm thử thủ công — cập nhật tùy theo thực tế triển khai]
-- Quản lý phiên bản: Git và GitHub
+## Công nghệ
 
-  3. Cách chạy
-- Cài đặt phiên bản JDK tương thích.
-- Sử dụng một môi trường phát triển tích hợp (IDE) như IntelliJ IDEA, hoặc sử dụng terminal đã được cấu hình Java.
-- Kiểm tra cài đặt Java của bạn:
-    java -version
-    javac -version
-- Chạy ứng dụng
-Sao chép (clone) kho lưu trữ: git clone https://github.com/nguyenvh60/Java_Quiz.git
+- Java 17
+- Maven
+- JUnit 5
+
+## Cấu trúc dự án
+
+```
+src/
+├── main/java/org/example/
+│   ├── Main.java                  # Khởi tạo đề thi và chạy ứng dụng
+│   ├── model/
+│   │   ├── Question.java          # Một câu hỏi
+│   │   ├── Quiz.java              # Một đề thi
+│   │   └── QuizResult.java        # Kết quả bài làm
+│   ├── service/
+│   │   └── QuizServicee.java      # Chấm điểm
+│   └── ui/
+│       └── ConsoleUI.java         # Giao tiếp với người dùng
+└── test/java/
+    └── QuizServiceTest.java       # Unit test cho phần chấm điểm
+```
+
+## Cách chạy
+
+Yêu cầu: JDK 17 trở lên và Maven (hoặc IntelliJ IDEA).
+
+```bash
+git clone https://github.com/nguyenvh60/Java_Quiz.git
 cd Java_Quiz
-Mở dự án trong IDE Java của bạn.
-Chạy lớp (class) chính (Main).
-Nếu bạn sử dụng hệ thống xây dựng (build system) hoặc cấu trúc gói (package structure) khác, hãy tuân theo các hướng dẫn chạy tương ứng.
+mvn compile
+java -cp target/classes org.example.Main
+```
 
+Với IntelliJ IDEA: mở thư mục dự án rồi chạy lớp `org.example.Main`.
 
-4. Các khái niệm Lập trình hướng đối tượng (OOP)
-- Dự án này có thể minh họa các khái niệm sau, tùy thuộc vào cách triển khai:
-     Đóng gói (Encapsulation): Kiểm soát dữ liệu câu hỏi và trạng thái nội bộ thông qua các phương thức của lớp.
-     Trừu tượng hóa (Abstraction): Tách biệt các thao tác của bài kiểm tra khỏi điểm khởi chạy ứng dụng.
-     Kế thừa (Inheritance): Áp dụng nếu có các mối quan hệ cha-con hợp lý giữa các lớp.
-     Đa hình (Polymorphism): Áp dụng nếu các cách triển khai khác nhau cùng chia sẻ một giao diện (interface) hoặc lớp cha (superclass).
+## Ví dụ
 
-5. Kiểm thử
-- Danh sách kiểm tra (checklist) kiểm thử:
-     Dữ liệu đầu vào không hợp lệ được xử lý phù hợp.
-     Tổng điểm cuối cùng được tính toán chính xác.
-     Dữ liệu câu hỏi bị thiếu hoặc trống được xử lý an toàn.
-  
-6. Mục tiêu học tập
-- Củng cố các kiến ​​thức nền tảng về Java.
-- Thực hành thiết kế hướng đối tượng.
-- Cải thiện cách tổ chức và khả năng đọc hiểu mã nguồn.
-- Học cách kiểm thử và gỡ lỗi (debug) một ứng dụng nhỏ.
-- Xây dựng nền tảng cho các dự án lập trình mang tính giáo dục.
+```
+Cau 1/3 - [Bien va kieu du lieu]
+Kieu du lieu nao dung de luu so nguyen?
+1. String
+2. int
+3. boolean
+4. char
+Nhap lua chon cua ban: 2
+Chinh xac!
+Giai thich: int la kieu du lieu nguyen thuy dung de luu so nguyen.
+```
 
-7. Các cải tiến trong tương lai
-- Tải câu hỏi từ tệp tin hoặc cơ sở dữ liệu.
-- Thêm các danh mục câu hỏi và cấp độ khó.
-- Xáo trộn thứ tự câu hỏi và các phương án trả lời.
-- Theo dõi lịch sử làm bài và điểm số cao nhất.
-- Thêm giao diện người dùng đồ họa (GUI).
+## Kiểm thử
+
+```bash
+mvn test
+```
+
+Các trường hợp đã có test:
+
+- Trả lời đúng tất cả.
+- Trả lời đúng một phần.
+- Số câu trả lời không khớp số câu hỏi.
+
+## Thêm câu hỏi
+
+Thêm một `Question` vào danh sách trong `Main.java`. Chỉ số đáp án đúng **bắt đầu từ 0**.
+
+```java
+new Question(
+        "Vong lap nao luon chay it nhat mot lan?",
+        List.of("for", "while", "do-while"),
+        2,
+        "do-while kiem tra dieu kien sau khi chay than vong lap.",
+        "Vong lap"
+)
+```
+
+## Hạn chế hiện tại
+
+- Câu hỏi được viết cố định trong mã nguồn.
+- Kết quả không được lưu sau khi thoát.
+- Chương trình báo lỗi và dừng nếu luồng nhập bị đóng (Ctrl+D hoặc Ctrl+Z).
+
+## Hướng phát triển
+
+- Đọc câu hỏi từ file hoặc cơ sở dữ liệu.
+- Xáo trộn câu hỏi và đáp án.
+- Thêm cấp độ khó và chọn chủ đề.
+- Lưu lịch sử làm bài và điểm cao nhất.
+- Giao diện đồ họa (GUI).
